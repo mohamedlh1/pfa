@@ -21,7 +21,6 @@ public class VenteArticleService {
         venteArticle.setQte(venteArticleDto.getQte());
         venteArticle.setTva(venteArticleDto.getTva());
         venteArticle.setRemise(venteArticleDto.getRemise());
-        venteArticle.setMarge(venteArticleDto.getMarge());
         venteArticle.setTotal_ttc(venteArticleDto.getTotal_ttc());
         venteArticleRepo.save(venteArticle);
         return "vente article ajouter avec succes";

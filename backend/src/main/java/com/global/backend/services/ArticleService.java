@@ -23,6 +23,7 @@ public class ArticleService {
 
     private ArticleTable entityToTable(Article article) {
         return ArticleTable.builder()
+                .id(article.getId())
                 .designation(article.getDesignation())
                 .prix_ht(article.getPrix_ht())
                 .tva(article.getTva())
@@ -31,6 +32,7 @@ public class ArticleService {
                 .prix_ttc(article.getPrix_ttc())
                 .qte(article.getQte())
                 .categorie(article.getCategorie().getLabel())
+                .status(article.getStatus())
                 .build();
     }
 
@@ -61,6 +63,7 @@ public class ArticleService {
 
     private ArticleReq entityToReq(Article article){
         ArticleReq articleReq=new ArticleReq();
+        articleReq.setId(article.getId());
         articleReq.setDesignation(article.getDesignation());
         articleReq.setPrix_ht(article.getPrix_ht());
         articleReq.setTva(article.getTva());
@@ -68,6 +71,7 @@ public class ArticleService {
         articleReq.setPrix_ttc(article.getPrix_ttc());
         articleReq.setQte(article.getQte());
         articleReq.setCategorieId(article.getCategorie().getId());
+        articleReq.setStatus(article.getStatus());
         return articleReq;
     }
 
@@ -114,9 +118,9 @@ public class ArticleService {
     public String changeStatus(int id,Boolean status){
         articleRepo.updateStatus(id,status);
         if (status) {
-            return "utilisateur activé avec succes";
+            return "Article activé avec succes";
         }
-        return "utilisateur désactivé avec succes";
+        return "Article désactivé avec succes";
     }
 
     public void updateArticle_reception(int id, ReceptionArticle articleDetails) {

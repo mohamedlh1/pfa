@@ -2,13 +2,21 @@ package com.global.backend.contollers;
 
 import com.global.backend.dto.auth.AuthResponse;
 import com.global.backend.dto.auth.LoginRequest;
-import com.global.backend.dto.auth.RegisterRequest;
+import com.global.backend.dto.users.UserRes;
+import com.global.backend.entitys.User;
+import com.global.backend.repositorys.UserRepo;
 import com.global.backend.services.AuthService;
+import com.global.backend.services.UserService;
+import com.sun.security.auth.UserPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -18,6 +26,7 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
     private final AuthService authService;
+    private final UserService userService;
 
 
 
@@ -61,5 +70,17 @@ public class AuthController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, deleteCookie.toString())
                 .body("Déconnexion réussie");
+    }
+
+    @GetMapping("/me")
+    @Transactional(readOnly = true)
+    public ResponseEntity<UserRes> me() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth != null ? auth.getName() : null;
+        if (username == null) {
+            throw new RuntimeException("Pas d'utilisateur connecte");
+        }
+        User user = userService.findByUsername(username);
+        return ResponseEntity.ok(userService.toRes(user));
     }
 }

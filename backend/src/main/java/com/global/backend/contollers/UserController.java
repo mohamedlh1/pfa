@@ -36,12 +36,12 @@ public class UserController {
         return userService.updateUser(id,user);
     }
 
-    @PutMapping("activate/{id}")
+    @PutMapping("/activate/{id}")
     public String activate(@PathVariable int id){
         return userService.changeStatus(id,true);
     }
 
-    @PutMapping("desactivate/{id}")
+    @PutMapping("/desactivate/{id}")
     public String desactivate(@PathVariable int id){
         return userService.changeStatus(id,false);
     }

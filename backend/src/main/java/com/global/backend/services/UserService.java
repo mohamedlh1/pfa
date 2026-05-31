@@ -27,11 +27,17 @@ public class UserService {
 
     private UserRes entityToRes (User u){
         return UserRes.builder()
+                .id(u.getId())
                 .username(u.getUsername())
                 .nom_prenom(u.getNom_prenom())
                 .phone(u.getPhone())
-                .role(u.getRole().name())
+                .role(u.getRole() != null ? u.getRole().name() : null)
+                .status(Boolean.TRUE.equals(u.getStatus()))
                 .build();
+    }
+
+    public UserRes toRes(User u){
+        return entityToRes(u);
     }
 
     public String save(UserReq user){
@@ -61,7 +67,7 @@ public class UserService {
         User existUser=findById(id);
         existUser.setUsername(user.getUsername());
         if (user.getPassword() != null && !user.getPassword().isEmpty()) {
-            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            existUser.setPassword(passwordEncoder.encode(user.getPassword()));
         }
         existUser.setNom_prenom(user.getNom_prenom());
         existUser.setPhone(user.getPhone());
@@ -76,9 +82,9 @@ public class UserService {
     public String changeStatus(int id,Boolean status){
         userRepo.updateStatus(id,status);
         if (status) {
-            return "utilisateur activé avec succes";
+            return "utilisateur active avec succes";
         }
-        return "utilisateur désactivé avec succes";
+        return "utilisateur desactive avec succes";
     }
 
     public User findByUsername(String username){

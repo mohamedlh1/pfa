@@ -71,7 +71,6 @@ public class VenteService {
         venteArticle.setPrix_ht(dto.getPrix_ht() != null ? dto.getPrix_ht() : nvl(article.getPrix_ht()));
         venteArticle.setTva(dto.getTva() != null ? dto.getTva() : nvl(article.getTva()));
         venteArticle.setRemise(dto.getRemise() != null ? dto.getRemise() : nvl(article.getRemise()));
-        venteArticle.setMarge(dto.getMarge() != null ? dto.getMarge() : nvl(article.getMarge()));
         venteArticle.setTotal_ttc(dto.getTotal_ttc() != null
                 ? dto.getTotal_ttc()
                 : computeLineTotal(venteArticle.getPrix_ht(), venteArticle.getTva(), venteArticle.getRemise(), venteArticle.getQte()));
@@ -96,7 +95,6 @@ public class VenteService {
         dto.setQte(line.getQte());
         dto.setTva(line.getTva());
         dto.setRemise(line.getRemise());
-        dto.setMarge(line.getMarge());
         dto.setTotal_ttc(line.getTotal_ttc());
         return dto;
     }

@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ArticleTable {
+    private int id;
     private String designation;
     private BigDecimal prix_ht;
     private BigDecimal tva;
@@ -21,4 +22,5 @@ public class ArticleTable {
     private BigDecimal prix_ttc;
     private int qte;
     private String categorie;
+    private Boolean status;
 }

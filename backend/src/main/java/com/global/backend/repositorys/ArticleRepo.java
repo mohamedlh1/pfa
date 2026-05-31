@@ -13,6 +13,12 @@ import org.springframework.stereotype.Repository;
 public interface ArticleRepo extends JpaRepository<Article, Integer> {
     Boolean existsByCategorieId(Integer id);
 
+    long countByStatusTrue();
+
+    long countByStatusTrueAndQteGreaterThan(int qte);
+
+    long countByStatusTrueAndQteLessThanEqual(int qte);
+
     @Modifying
     @Query("UPDATE Article a SET a.status= :status WHERE a.id = :id")
     void updateStatus(int id,boolean status);

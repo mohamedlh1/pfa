@@ -10,8 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserRes {
+    private int id;
     private String username;
     private String nom_prenom;
     private String phone;
     private String role;
+    private Boolean status;
 }

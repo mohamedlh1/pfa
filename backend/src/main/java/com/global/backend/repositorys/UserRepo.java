@@ -12,6 +12,8 @@ import java.util.Optional;
 public interface UserRepo extends JpaRepository<User,Integer> {
     Optional<User> findByUsernameAndStatusIsTrue(String username);
 
+    long countByStatusTrue();
+
     @Modifying
     @Query("UPDATE User u SET u.status= :status WHERE u.id = :id")
     void updateStatus(int id,boolean status);

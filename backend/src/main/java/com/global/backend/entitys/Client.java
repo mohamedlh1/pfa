@@ -14,8 +14,10 @@ public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     @NotBlank(message = "le nom et prenom Obligatoire")
     private String nom_prenom;
+
     @NotBlank(message = "Télèphone Obligatoire")
     private String phone;
     private String email;

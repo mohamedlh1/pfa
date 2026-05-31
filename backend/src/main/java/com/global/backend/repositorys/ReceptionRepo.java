@@ -12,6 +12,8 @@ import java.time.LocalDate;
 
 @Repository
 public interface ReceptionRepo extends JpaRepository<Reception, Integer> {
+    long countByStatusTrue();
+
     @Query("SELECT r FROM Reception r " +
             "WHERE (:search IS NULL OR TRIM(:search) = '' OR LOWER(r.numero_facture) LIKE LOWER(CONCAT('%', :search, '%'))) " +
             "AND (:fournisseurId = 0 OR r.fournisseur.id = :fournisseurId) " +

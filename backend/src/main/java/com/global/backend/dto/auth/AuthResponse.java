@@ -3,6 +3,7 @@ package com.global.backend.dto.auth;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.global.backend.dto.users.UserRes;
 
 @Data
 @NoArgsConstructor
@@ -12,4 +13,5 @@ public class AuthResponse {
     private String type;
     private String username;
     private String message;
+    private UserRes user;
 }

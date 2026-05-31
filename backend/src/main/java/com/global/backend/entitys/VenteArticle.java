@@ -21,6 +21,5 @@ public class VenteArticle {
     private int qte;
     private BigDecimal tva;
     private BigDecimal remise;
-    private BigDecimal marge;
     private BigDecimal total_ttc;
 }

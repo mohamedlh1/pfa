@@ -12,6 +12,8 @@ import java.time.LocalDate;
 
 @Repository
 public interface VenteRepo extends JpaRepository<Vente, Integer> {
+    long countByStatusTrue();
+
     @Query("SELECT v FROM Vente v " +
             "WHERE (:search IS NULL OR TRIM(:search) = '' " +
             "OR LOWER(v.client.nom_prenom) LIKE LOWER(CONCAT('%', :search, '%')) " +
